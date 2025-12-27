@@ -1,0 +1,155 @@
+{
+	"info": {
+		"_postman_id": "7b5772f7-96b4-40e3-8cf1-49e9b8210196",
+		"name": "LinkedIn Insights Microservice",
+		"description": "Postman collection for testing LinkedIn Insights FastAPI backend  \n(DB-first scraping, filters, pagination)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50799092",
+		"_collection_link": "https://www.postman.com/shreyangowd-7667805/workspace/linkedin-insights/collection/50799092-7b5772f7-96b4-40e3-8cf1-49e9b8210196?action=share&source=collection_link&creator=50799092"
+	},
+	"item": [
+		{
+			"name": "Get Page by Slug",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/pages/infosys",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"pages",
+						"infosys"
+					]
+				},
+				"description": "/google  \n/microsoft  \n/nvidia  \n/accenture"
+			},
+			"response": []
+		},
+		{
+			"name": "List All Pages",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/pages",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"pages"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pagination",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/pages?limit=5&offset=0",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"pages"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "5"
+						},
+						{
+							"key": "offset",
+							"value": "0"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Followers Range",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/pages?min_followers=1000000&max_followers=5000000",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"pages"
+					],
+					"query": [
+						{
+							"key": "min_followers",
+							"value": "1000000"
+						},
+						{
+							"key": "max_followers",
+							"value": "5000000"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Search by Name",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/pages?name=info",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"pages"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "info"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
